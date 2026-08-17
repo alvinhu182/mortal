@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  >
+
+  <title>Ultimate Mortal Kombat 3</title>
+
+  <style>
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+
+      background: #000;
+      color: #fff;
+
+      font-family:
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        sans-serif;
+
+      overflow: hidden;
+    }
+
+
+    /* =========================================
+       EMULADOR
+       ========================================= */
+
+    #game-container {
+      position: fixed;
+
+      inset: 0;
+
+      width: 100vw;
+      height: 100vh;
+
+      background: #000;
+
+      z-index: 1;
+    }
+
+
+    /* =========================================
+       TELA INICIAL
+       ========================================= */
+
+    #start-screen {
+      position: fixed;
+
+      inset: 0;
+
+      width: 100vw;
+      height: 100vh;
+
+      z-index: 100;
+
+      display: flex;
+
+      justify-content: center;
+      align-items: center;
+
+      text-align: center;
+
+      overflow: hidden;
+
+      background:
+        radial-gradient(
+          circle at 50% 35%,
+          #680909 0%,
+          #3b0505 25%,
+          #1c0202 50%,
+          #080101 75%,
+          #000000 100%
+        );
+
+      transition:
+        opacity 0.5s ease,
+        visibility 0.5s ease;
+    }
+
+
+    /* =========================================
+       BRILHO SUPERIOR
+       ========================================= */
+
+    #start-screen::before {
+      content: "";
+
+      position: absolute;
+
+      width: 700px;
+      height: 700px;
+
+      top: -350px;
+      left: 50%;
+
+      transform: translateX(-50%);
+
+      border-radius: 50%;
+
+      background:
+        radial-gradient(
+          circle,
+          rgba(255, 40, 15, 0.45) 0%,
+          rgba(200, 15, 5, 0.18) 35%,
+          transparent 70%
+        );
+
+      filter: blur(25px);
+
+      pointer-events: none;
+    }
+
+
+    /* =========================================
+       BRILHO INFERIOR
+       ========================================= */
+
+    #start-screen::after {
+      content: "";
+
+      position: absolute;
+
+      width: 650px;
+      height: 350px;
+
+      bottom: -220px;
+      left: 50%;
+
+      transform: translateX(-50%);
+
+      border-radius: 50%;
+
+      background:
+        radial-gradient(
+          circle,
+          rgba(255, 30, 0, 0.3) 0%,
+          rgba(160, 0, 0, 0.12) 45%,
+          transparent 70%
+        );
+
+      filter: blur(45px);
+
+      pointer-events: none;
+    }
+
+
+    /* =========================================
+       PARTÍCULAS
+       ========================================= */
+
+    .ember {
+      position: absolute;
+
+      width: 6px;
+      height: 6px;
+
+      border-radius: 50%;
+
+      background: #ff5a36;
+
+      box-shadow:
+        0 0 8px #ff2a00,
+        0 0 18px rgba(255, 50, 20, 0.7);
+
+      opacity: 0.7;
+
+      animation:
+        emberFloat 5s ease-in-out infinite;
+    }
+
+
+    .ember:nth-of-type(1) {
+      top: 13%;
+      left: 12%;
+
+      transform: scale(1);
+    }
+
+
+    .ember:nth-of-type(2) {
+      top: 20%;
+      right: 13%;
+
+      transform: scale(0.65);
+
+      animation-delay: 1.2s;
+    }
+
+
+    .ember:nth-of-type(3) {
+      bottom: 20%;
+      left: 18%;
+
+      transform: scale(0.5);
+
+      animation-delay: 2.5s;
+    }
+
+
+    .ember:nth-of-type(4) {
+      bottom: 14%;
+      right: 15%;
+
+      transform: scale(0.8);
+
+      animation-delay: 0.7s;
+    }
+
+
+    @keyframes emberFloat {
+
+      0%,
+      100% {
+        margin-top: 0;
+        opacity: 0.4;
+      }
+
+      50% {
+        margin-top: -20px;
+        opacity: 1;
+      }
+
+    }
+
+
+    /* =========================================
+       CONTEÚDO
+       ========================================= */
+
+    .content {
+      position: relative;
+
+      z-index: 10;
+
+      display: flex;
+
+      flex-direction: column;
+
+      align-items: center;
+    }
+
+
+    /* =========================================
+       ULTIMATE
+       ========================================= */
+
+    .ultimate-title {
+
+      font-size: clamp(
+        1.2rem,
+        4vw,
+        2.2rem
+      );
+
+      font-weight: 950;
+
+      letter-spacing: 7px;
+
+      text-transform: uppercase;
+
+      color: #d0d0d0;
+
+      text-shadow:
+        -2px -2px 0 #000,
+         2px -2px 0 #000,
+        -2px  2px 0 #000,
+         2px  2px 0 #000,
+
+        0 0 8px rgba(255, 255, 255, 0.3),
+
+        0 0 20px rgba(255, 30, 10, 0.5);
+    }
+
+
+    /* =========================================
+       MORTAL
+       ========================================= */
+
+    .mortal-title {
+
+      margin-top: 3px;
+
+      font-size: clamp(
+        3rem,
+        11vw,
+        6.5rem
+      );
+
+      font-weight: 1000;
+
+      letter-spacing: 3px;
+
+      text-transform: uppercase;
+
+      line-height: 0.9;
+
+      background:
+        linear-gradient(
+          180deg,
+          #ffffff 0%,
+          #eeeeee 18%,
+          #bcbcbc 38%,
+          #777777 55%,
+          #eeeeee 75%,
+          #ffffff 100%
+        );
+
+      -webkit-background-clip: text;
+      background-clip: text;
+
+      color: transparent;
+
+      text-shadow:
+        -3px -3px 0 #050505,
+         3px -3px 0 #050505,
+        -3px  3px 0 #050505,
+         3px  3px 0 #050505,
+
+        0 0 10px rgba(255, 255, 255, 0.5),
+
+        0 0 25px rgba(255, 40, 20, 0.7),
+
+        0 0 50px rgba(180, 0, 0, 0.5);
+
+      animation:
+        mortalGlow 3s ease-in-out infinite;
+    }
+
+
+    @keyframes mortalGlow {
+
+      0%,
+      100% {
+        filter: brightness(1);
+      }
+
+      50% {
+        filter: brightness(1.25);
+      }
+
+    }
+
+
+    /* =========================================
+       KOMBAT
+       ========================================= */
+
+    .kombat-title {
+
+      margin-top: 8px;
+
+      font-size: clamp(
+        1.5rem,
+        6vw,
+        3rem
+      );
+
+      font-weight: 1000;
+
+      letter-spacing: 10px;
+
+      text-transform: uppercase;
+
+      color: #d8d8d8;
+
+      text-shadow:
+        -2px -2px 0 #000,
+         2px -2px 0 #000,
+        -2px  2px 0 #000,
+         2px  2px 0 #000,
+
+        0 0 10px rgba(255, 40, 20, 0.8),
+
+        0 0 25px rgba(180, 0, 0, 0.6);
+    }
+
+
+    /* =========================================
+       ULTIMATE / 3
+       ========================================= */
+
+    .edition-title {
+
+      margin-top: 5px;
+
+      font-size: clamp(
+        1.8rem,
+        7vw,
+        3.8rem
+      );
+
+      font-weight: 1000;
+
+      letter-spacing: 5px;
+
+      color: #d40000;
+
+      text-shadow:
+        -2px -2px 0 #000,
+         2px -2px 0 #000,
+        -2px  2px 0 #000,
+         2px  2px 0 #000,
+
+        0 0 10px rgba(255, 0, 0, 0.9),
+
+        0 0 30px rgba(180, 0, 0, 0.7);
+    }
+
+
+    /* =========================================
+       SUBTÍTULO
+       ========================================= */
+
+    .subtitle {
+
+      margin-top: 14px;
+
+      margin-bottom: 38px;
+
+      font-size: 0.72rem;
+
+      color: #cfcfcf;
+
+      letter-spacing: 3px;
+
+      text-transform: uppercase;
+
+      opacity: 0.9;
+
+      text-shadow:
+        0 1px 4px #000;
+    }
+
+
+    /* =========================================
+       BOTÃO
+       ========================================= */
+
+    .btn-play {
+
+      border:
+        3px solid #dedede;
+
+      border-radius: 8px;
+
+      padding: 16px 42px;
+
+      background:
+        linear-gradient(
+          180deg,
+          #f5f5f5 0%,
+          #a0a0a0 23%,
+          #444444 48%,
+          #191919 52%,
+          #9b0000 100%
+        );
+
+      color: #fff;
+
+      font-size: 1.1rem;
+
+      font-weight: 900;
+
+      letter-spacing: 1px;
+
+      cursor: pointer;
+
+      text-shadow:
+        0 2px 3px #000;
+
+      box-shadow:
+
+        0 5px 0 #000,
+
+        0 8px 25px
+        rgba(255, 30, 10, 0.35),
+
+        0 0 20px
+        rgba(180, 0, 0, 0.4);
+
+      transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease,
+        filter 0.15s ease;
+
+      -webkit-tap-highlight-color:
+        transparent;
+    }
+
+
+    .btn-play:hover {
+
+      transform:
+        translateY(-3px);
+
+      filter:
+        brightness(1.15);
+
+      box-shadow:
+
+        0 8px 0 #000,
+
+        0 12px 30px
+        rgba(255, 30, 10, 0.5),
+
+        0 0 30px
+        rgba(180, 0, 0, 0.5);
+    }
+
+
+    .btn-play:active {
+
+      transform:
+        translateY(4px);
+
+      box-shadow:
+
+        0 2px 0 #000,
+
+        0 5px 15px
+        rgba(180, 0, 0, 0.4);
+    }
+
+
+    .btn-play:disabled {
+
+      cursor: wait;
+
+      opacity: 0.7;
+    }
+
+
+    /* =========================================
+       VERSÃO
+       ========================================= */
+
+    .version {
+
+      position: absolute;
+
+      bottom: 20px;
+
+      left: 0;
+      right: 0;
+
+      z-index: 10;
+
+      text-align: center;
+
+      color: #666;
+
+      font-size: 0.7rem;
+
+      letter-spacing: 2px;
+
+      text-shadow:
+        0 1px 3px #000;
+    }
+
+
+    /* =========================================
+       LOADING
+       ========================================= */
+
+    #loading {
+
+      display: none;
+
+      position: fixed;
+
+      z-index: 200;
+
+      top: 50%;
+      left: 50%;
+
+      transform:
+        translate(-50%, -50%);
+
+      text-align: center;
+
+      color: #eee;
+
+      font-weight: 800;
+
+      letter-spacing: 2px;
+
+      white-space: nowrap;
+    }
+
+
+    .loader {
+
+      width: 45px;
+      height: 45px;
+
+      margin:
+        0 auto 15px;
+
+      border-radius: 50%;
+
+      border:
+        4px solid
+        rgba(255, 255, 255, 0.2);
+
+      border-top-color:
+        #fff;
+
+      border-right-color:
+        #d00000;
+
+      animation:
+        spin 0.8s linear infinite;
+    }
+
+
+    @keyframes spin {
+
+      to {
+        transform:
+          rotate(360deg);
+      }
+
+    }
+
+
+    /* =========================================
+       ERRO
+       ========================================= */
+
+    #error-message {
+
+      display: none;
+
+      position: fixed;
+
+      z-index: 300;
+
+      left: 50%;
+      top: 50%;
+
+      transform:
+        translate(-50%, -50%);
+
+      width:
+        min(90%, 500px);
+
+      padding: 25px;
+
+      border:
+        2px solid #a00000;
+
+      border-radius: 12px;
+
+      background:
+        rgba(15, 0, 0, 0.97);
+
+      color: #eee;
+
+      text-align: center;
+
+      line-height: 1.6;
+
+      box-shadow:
+        0 0 30px
+        rgba(200, 0, 0, 0.35);
+    }
+
+
+    /* =========================================
+       MOBILE
+       ========================================= */
+
+    @media (max-width: 500px) {
+
+      .ultimate-title {
+        font-size: 1rem;
+        letter-spacing: 5px;
+      }
+
+      .mortal-title {
+        font-size: 2.7rem;
+      }
+
+      .kombat-title {
+        font-size: 1.35rem;
+        letter-spacing: 6px;
+      }
+
+      .edition-title {
+        font-size: 2rem;
+      }
+
+      .subtitle {
+        font-size: 0.6rem;
+
+        letter-spacing: 2px;
+
+        margin-bottom: 28px;
+      }
+
+      .btn-play {
+        font-size: 1rem;
+
+        padding:
+          14px 32px;
+      }
+
+      .version {
+        font-size: 0.6rem;
+      }
+
+    }
+
+  </style>
+</head>
+
+
+<body>
+
+
+  <!-- =========================================
+       TELA INICIAL
+       ========================================= -->
+
+  <div id="start-screen">
+
+    <div class="ember"></div>
+    <div class="ember"></div>
+    <div class="ember"></div>
+    <div class="ember"></div>
+
+
+    <div class="content">
+
+      <div class="ultimate-title">
+        ULTIMATE
+      </div>
+
+      <div class="mortal-title">
+        MORTAL
+      </div>
+
+      <div class="kombat-title">
+        KOMBAT
+      </div>
+
+      <div class="edition-title">
+        3
+      </div>
+
+      <div class="subtitle">
+        Super Nintendo Entertainment System
+      </div>
+
+
+      <button
+        id="btn-start"
+        class="btn-play"
+        onclick="startGame()"
+      >
+        ▶ JOGAR AGORA
+      </button>
+
+    </div>
+
+
+    <div class="version">
+      SUPER NINTENDO • ULTIMATE MORTAL KOMBAT 3
+    </div>
+
+  </div>
+
+
+  <!-- =========================================
+       EMULADOR
+       ========================================= -->
+
+  <div id="game-container"></div>
+
+
+  <!-- =========================================
+       LOADING
+       ========================================= -->
+
+  <div id="loading">
+
+    <div class="loader"></div>
+
+    CARREGANDO ULTIMATE MORTAL KOMBAT 3...
+
+  </div>
+
+
+  <!-- =========================================
+       MENSAGEM DE ERRO
+       ========================================= -->
+
+  <div id="error-message">
+
+    <strong>
+      Não foi possível iniciar o jogo.
+    </strong>
+
+    <br><br>
+
+    Verifique se o arquivo
+
+    <strong>
+      Ultimate Mortal Kombat 3 (USA).sfc
+    </strong>
+
+    está na mesma pasta deste HTML.
+
+    <br><br>
+
+    Se estiver usando o VS Code,
+    abra o arquivo através do
+    <strong>Live Server</strong>.
+
+  </div>
+
+
+  <!-- =========================================
+       EMULATORJS
+       ========================================= -->
+
+  <script>
+
+    function startGame() {
+
+      const startScreen =
+        document.getElementById(
+          "start-screen"
+        );
+
+      const loading =
+        document.getElementById(
+          "loading"
+        );
+
+      const button =
+        document.getElementById(
+          "btn-start"
+        );
+
+      const errorMessage =
+        document.getElementById(
+          "error-message"
+        );
+
+
+      /*
+       * Evita múltiplos cliques
+       */
+
+      button.disabled = true;
+
+
+      /*
+       * Esconde erro anterior
+       */
+
+      errorMessage.style.display =
+        "none";
+
+
+      /*
+       * Mostra carregamento
+       */
+
+      loading.style.display =
+        "block";
+
+
+      /*
+       * =====================================
+       * CONFIGURAÇÃO DO EMULATORJS
+       * =====================================
+       */
+
+      window.EJS_player =
+        "#game-container";
+
+
+      /*
+       * NÚCLEO DO SUPER NINTENDO
+       */
+
+      window.EJS_core =
+        "snes";
+
+
+      /*
+       * ROM
+       */
+
+      window.EJS_gameUrl =
+        "Ultimate Mortal Kombat 3 (USA).sfc";
+
+
+      /*
+       * Arquivos do EmulatorJS
+       */
+
+      window.EJS_pathtodata =
+        "https://cdn.emulatorjs.org/stable/data/";
+
+
+      /*
+       * Inicia automaticamente
+       */
+
+      window.EJS_startOnLoaded =
+        true;
+
+
+      /*
+       * Cor principal
+       */
+
+      window.EJS_color =
+        "#8b0000";
+
+
+      /*
+       * Nome do jogo
+       */
+
+      window.EJS_gameName =
+        "Ultimate Mortal Kombat 3";
+
+
+      /*
+       * Volume
+       */
+
+      window.EJS_volume =
+        1;
+
+
+      /*
+       * =====================================
+       * CARREGAR EMULATORJS
+       * =====================================
+       */
+
+      const emulatorScript =
+        document.createElement(
+          "script"
+        );
+
+
+      emulatorScript.src =
+        "https://cdn.emulatorjs.org/stable/data/loader.js";
+
+
+      /*
+       * Quando o EmulatorJS carregar
+       */
+
+      emulatorScript.onload =
+        function () {
+
+          setTimeout(
+            function () {
+
+              loading.style.display =
+                "none";
+
+              startScreen.style.opacity =
+                "0";
+
+              startScreen.style.visibility =
+                "hidden";
+
+
+              setTimeout(
+                function () {
+
+                  startScreen.style.display =
+                    "none";
+
+                },
+                500
+              );
+
+            },
+            500
+          );
+
+        };
+
+
+      /*
+       * Caso o CDN não carregue
+       */
+
+      emulatorScript.onerror =
+        function () {
+
+          loading.style.display =
+            "none";
+
+          errorMessage.style.display =
+            "block";
+
+          button.disabled =
+            false;
+
+        };
+
+
+      /*
+       * Adiciona o EmulatorJS
+       */
+
+      document.body.appendChild(
+        emulatorScript
+      );
+
+    }
+
+  </script>
+
+
+</body>
+
+</html>
